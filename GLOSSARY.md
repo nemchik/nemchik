@@ -5,8 +5,16 @@ Eric Nemchik's public presence on GitHub and the web, both maintained from this 
 ## Language
 
 **Profile README**:
-The `README.md` GitHub shows at the top of github.com/nemchik. A short card that points to the Site.
+The `README.md` GitHub shows at the top of github.com/nemchik. A short introduction: the Profile card, a line or two of text pointing to the Site, and the Activity summary.
 _Avoid_: readme (unqualified), profile page
+
+**Profile card**:
+The single image at the top of the Profile README, in light and dark variants, showing Eric's name, tagline and the Site's address in the Site's look. It links to the Site.
+_Avoid_: banner, badge, stats card
+
+**Activity summary**:
+The part of the Profile README that is regenerated each month from Eric's recent public GitHub activity: what he is currently working on and where he is looking for help.
+_Avoid_: stats, now section, currently learning
 
 **Site**:
 The static website served at nemchik.com, built from this repository. Its content is independent of the Profile README.
