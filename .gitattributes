@@ -1,2 +1,5 @@
-# Set the default behavior, in case people don't have core.autocrlf set.
-* text=auto
+# Store and check out text files with LF, whatever core.autocrlf says.
+* text=auto eol=lf
+# cmd.exe needs CRLF to run labels and goto in batch files.
+*.bat text eol=crlf
+*.cmd text eol=crlf
