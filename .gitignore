@@ -1,2 +1,5 @@
 .cache
 site/
+
+# AI tooling: Claude Code's worktrees.
+.claude/worktrees/
