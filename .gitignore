@@ -5,6 +5,7 @@ site/
 node_modules/
 dist/
 .astro/
+.wrangler/
 
 # AI tooling: Claude Code's worktrees.
 .claude/worktrees/

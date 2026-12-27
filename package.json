@@ -31,7 +31,8 @@
     "@biomejs/biome": "2.6.12",
     "@total-typescript/ts-reset": "0.6.1",
     "@types/node": "24.19.5",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
   },
   "devEngines": {
     "runtime": {
