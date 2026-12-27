@@ -1,5 +1,10 @@
 .cache
 site/
 
+# Node and Astro
+node_modules/
+dist/
+.astro/
+
 # AI tooling: Claude Code's worktrees.
 .claude/worktrees/

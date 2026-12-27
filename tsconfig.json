@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "contentMappers": [
+    {
+      "extensions": [".astro"],
+      "package": "@astrojs/ts-content-mapper"
+    }
+  ],
+  "exclude": ["dist", "node_modules", "site"],
+  "extends": "astro/tsconfigs/strictest",
+  "include": [".astro/types.d.ts", "**/*"]
+}
