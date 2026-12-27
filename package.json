@@ -18,6 +18,7 @@
     "format": "biome check --write",
     "lint": "biome lint",
     "preview": "astro preview",
+    "refresh-pins": "node scripts/refresh-pins.ts && biome check --write src/data/pinned-repos.json",
     "test": "node --test",
     "typecheck": "astro sync && tsc --noEmit --runExternalCode"
   },
