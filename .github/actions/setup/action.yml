@@ -1,0 +1,23 @@
+name: setup
+description: Install the Node.js and npm versions from package.json devEngines, then the dependencies
+
+inputs:
+  cache:
+    description: Restore and save the npm cache. Set to "false" in workflows that publish or hold secrets.
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Use Node.js from package.json devEngines
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: package.json
+        registry-url: https://registry.npmjs.org
+        package-manager-cache: ${{ inputs.cache }}
+    - name: Use npm from package.json devEngines
+      shell: bash
+      run: npm install --global "npm@$(node -p "require('./package.json').devEngines.packageManager.version")"
+    - name: Install npm dependencies
+      shell: bash
+      run: npm ci
