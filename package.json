@@ -11,6 +11,7 @@
   "author": "Eric Nemchik",
   "type": "module",
   "scripts": {
+    "activity-summary": "node scripts/activity-summary.ts && biome check --write README.md",
     "build": "astro build",
     "check": "biome check",
     "dev": "astro dev",
