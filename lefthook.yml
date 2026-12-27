@@ -1,0 +1,18 @@
+assert_lefthook_installed: true
+
+pre-commit:
+  commands:
+    biome:
+      glob: "*.{astro,css,js,json,jsonc,md,mjs,ts,yaml,yml}"
+      run: npx -- biome check --write --staged --no-errors-on-unmatched
+      stage_fixed: true
+
+post-checkout:
+  commands:
+    git-pull-run:
+      run: npx -- git-pull-run --install
+
+post-merge:
+  commands:
+    git-pull-run:
+      run: npx -- git-pull-run --install
