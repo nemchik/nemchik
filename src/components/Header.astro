@@ -1,0 +1,86 @@
+---
+import SiteTitle from "@astrojs/starlight/components/SiteTitle.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+
+// Starlight's header hides its links and theme select on phones, expecting a sidebar menu to hold them.
+// The splash template has no sidebar, so this header always shows them.
+const links = [
+  { href: "/#about", text: "About" },
+  { href: "/#projects", text: "Projects" },
+  { href: "/#what-i-use", text: "Uses" },
+  { href: "/#contact", text: "Contact" },
+  { href: "https://github.com/nemchik", text: "GitHub" },
+];
+---
+
+<div class="site-header">
+  <div class="title"><SiteTitle /></div>
+  <nav aria-label="Main">
+    {links.map(({ href, text }) => <a href={href}>{text}</a>)}
+  </nav>
+  <div class="theme"><ThemeSelect /></div>
+</div>
+
+<style>
+  .site-header {
+    display: grid;
+    grid-template-areas: "title theme" "nav nav";
+    grid-template-columns: 1fr auto;
+    align-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+
+  /* Keeps the link as wide as its text. */
+  .title {
+    display: flex;
+    grid-area: title;
+  }
+
+  nav {
+    display: flex;
+    grid-area: nav;
+    justify-content: space-between;
+  }
+
+  nav a {
+    padding-block: 0.25rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--sl-color-white);
+  }
+
+  .theme {
+    grid-area: theme;
+  }
+
+  /* Room for the second row. Starlight offsets the page and its anchors by this height. */
+  @media screen and (width < 50rem) {
+    :global(:root) {
+      --sl-nav-height: 6rem;
+    }
+  }
+
+  @media (width >= 50rem) {
+    .site-header {
+      grid-template-areas: "title nav theme";
+      grid-template-columns: 1fr auto auto;
+      column-gap: 1.5rem;
+    }
+
+    nav {
+      gap: 1.5rem;
+    }
+  }
+
+  @media print {
+    nav,
+    .theme {
+      display: none;
+    }
+  }
+</style>
