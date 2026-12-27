@@ -7,14 +7,13 @@
     </linearGradient>
   </defs>
   <rect x="0.5" y="0.5" width="799" height="299" rx="12" fill="url(#band)" stroke="#353841"/>
-  <text x="44" y="88" fill="#ffffff" font-size="56" font-weight="600">Eric Nemchik</text>
-  <text fill="#c1c3c8" font-size="26">
-    <tspan x="44" y="130">Solution Architect, Software Developer,</tspan>
-    <tspan x="44" y="163">and DevOps Engineer</tspan>
-    <tspan x="44" y="196">with a passion for automation.</tspan>
+  <text x="44" y="90" fill="#ffffff" font-size="56" font-weight="600">Eric Nemchik</text>
+  <text fill="#c1c3c8" font-size="34">
+    <tspan x="44" y="139">It's amazing how productive</tspan>
+    <tspan x="44" y="181">a hobby can be.</tspan>
   </text>
-  <rect x="44" y="220" width="184" height="44" rx="22" fill="#bfd3ff"/>
-  <text x="136" y="249" fill="#17181c" font-size="21" font-weight="600" text-anchor="middle">nemchik.com</text>
+  <rect x="44" y="209" width="184" height="44" rx="22" fill="#bfd3ff"/>
+  <text x="136" y="238" fill="#17181c" font-size="21" font-weight="600" text-anchor="middle">nemchik.com</text>
   <g transform="translate(584 20) scale(0.485) translate(-18 -10)">
     <!-- From Flowbite Illustrations, MIT License, Copyright (c) 2025 Themesberg, https://github.com/themesberg/flowbite-illustrations -->
     <path d="M278 411H376.9H394C394 399.4 373.9 396.9 365.3 392.6C356.8 388.3 351.9 381 340.9 381C329.9 381 317.1 395.7 302.4 396.9C290.7 397.9 281.3 406.7 278 411Z" fill="#3b76f6" fill-opacity="0.2"/>
