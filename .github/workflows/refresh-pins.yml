@@ -1,0 +1,89 @@
+name: Refresh pinned repos
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-pins
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  SNAPSHOT_FILE: src/data/pinned-repos.json
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    outputs:
+      snapshot: ${{ steps.snapshot.outputs.snapshot }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+      - uses: ./.github/actions/setup
+        with:
+          cache: "false"
+      - name: Refresh the snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run refresh-pins
+      # The output stays empty when nothing changed, and the commit job is then skipped.
+      - name: Pass on a changed snapshot
+        id: snapshot
+        run: |
+          if git diff --quiet -- "$SNAPSHOT_FILE"; then
+            echo "::notice::The snapshot is unchanged."
+            exit 0
+          fi
+          {
+            echo 'snapshot<<END_OF_SNAPSHOT'
+            cat "$SNAPSHOT_FILE"
+            echo 'END_OF_SNAPSHOT'
+          } >> "$GITHUB_OUTPUT"
+
+  # A separate job, so the token that can write to master never shares a runner with npm packages.
+  commit:
+    needs: refresh
+    if: needs.refresh.outputs.snapshot != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+      # Safe to re-run: when master already has this snapshot, only the deploy is left to do.
+      - name: Commit the snapshot to master
+        env:
+          SNAPSHOT: ${{ needs.refresh.outputs.snapshot }}
+        run: |
+          printf '%s\n' "$SNAPSHOT" > "$SNAPSHOT_FILE"
+          if git diff --quiet -- "$SNAPSHOT_FILE"; then
+            echo "::notice::master already has this snapshot."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message 'chore: refresh the pinned repos snapshot' -- "$SNAPSHOT_FILE"
+          # master can move between the checkout and the push.
+          for attempt in 1 2 3; do
+            git push origin HEAD:master && exit 0
+            echo "::warning::The push failed, attempt $attempt of 3."
+            git pull --rebase origin master
+          done
+          exit 1
+      # A push made with this token starts no other workflow, so the deploy is started here.
+      - name: Deploy the Site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref master
