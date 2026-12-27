@@ -236,7 +236,7 @@ export function updateActivitySummary({
   const content = findContent(readme);
   if (!content) {
     const reason =
-      "The README needs one start marker and, after it, one end marker, each on its own line.";
+      "The Profile README needs one start marker and, after it, one end marker, each on its own line.";
     return { ok: false, reason };
   }
 
@@ -305,7 +305,7 @@ if (import.meta.main) {
     readme: await readFile(readmeFile, "utf8"),
   });
   if (!result.ok) {
-    throw new Error(`Kept the current README. ${result.reason}`);
+    throw new Error(`Kept the current Profile README. ${result.reason}`);
   }
   if (result.changed) {
     await writeFile(readmeFile, result.readme);

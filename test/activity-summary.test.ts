@@ -67,7 +67,7 @@ function repoWithIssues(name: string, titles: string[], overrides = {}) {
 
 const oneRepo = contributions({ commits: [count(repo("dotfiles"), 3)] });
 
-/** The new README, for data that must give one. */
+/** The new Profile README, for data that must give one. */
 function updatedReadme(data: Partial<ActivityData>) {
   const result = updateActivitySummary({
     contributions: oneRepo,
@@ -340,7 +340,7 @@ Updated December 2026
     ["there are two end markers", `${start}\n${end}\n${end}\n`],
     ["a marker is inside a line", `Between ${start}\nand ${end}\n`],
   ] as const) {
-    it(`fails without a README when ${title}`, () => {
+    it(`fails without a Profile README when ${title}`, () => {
       assertFailure({ readme }, /marker/);
     });
   }
@@ -358,7 +358,7 @@ Updated December 2026
       contributions({ commits: [count(repo("dotfiles"), 0)] }),
     ],
   ] as const) {
-    it(`fails without a README when ${title}`, () => {
+    it(`fails without a Profile README when ${title}`, () => {
       assertFailure({ contributions: data }, /No public activity/);
     });
   }
@@ -370,7 +370,7 @@ Updated December 2026
     ["the data is null", { data: null }],
     ["the user is null", { data: { user: null } }],
   ] as const) {
-    it(`fails without a README when ${title}`, () => {
+    it(`fails without a Profile README when ${title}`, () => {
       assertFailure({ contributions: response }, /invalid/);
       assertFailure({ helpWanted: [repoPage(), response] }, /invalid/);
     });
@@ -402,7 +402,7 @@ Updated December 2026
       count(repo("dotfiles", { url: "https://github.com/a) b" }), 3),
     ],
   ] as const) {
-    it(`fails without a README when ${title}`, () => {
+    it(`fails without a Profile README when ${title}`, () => {
       const good = count(repo("suitescript-verify"), 5);
       assertFailure(
         { contributions: contributions({ commits: [good, entry] }) },
@@ -419,17 +419,17 @@ Updated December 2026
     ],
     ["a help wanted title is empty", repoPage(repoWithIssues("a", [""]))],
   ] as const) {
-    it(`fails without a README when ${title}`, () => {
+    it(`fails without a Profile README when ${title}`, () => {
       assertFailure({ helpWanted: [page] }, /invalid/);
     });
   }
 
-  it("fails without a README when a page of repos has no paging data", () => {
+  it("fails without a Profile README when a page of repos has no paging data", () => {
     const page = { data: { user: { repositories: { nodes: [] } } } };
     assertFailure({ helpWanted: [page] }, /invalid/);
   });
 
-  it("fails without a README when no page of repos was read", () => {
+  it("fails without a Profile README when no page of repos was read", () => {
     assertFailure({ helpWanted: [] }, /invalid/);
   });
 

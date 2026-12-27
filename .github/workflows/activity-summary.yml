@@ -34,7 +34,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run activity-summary
       # The outputs stay empty when nothing changed, and the commit job is then skipped.
-      - name: Pass on a changed README
+      - name: Pass on a changed Profile README
         id: readme
         run: |
           if git diff --quiet -- README.md; then
@@ -57,12 +57,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      # The commit the README was read from, so a later edit on master is merged, not overwritten.
+      # The commit the Profile README was read from, so a later edit on master is merged, not overwritten.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.refresh.outputs.base }}
-      - name: Commit the README to master
+      - name: Commit the Profile README to master
         env:
           README: ${{ needs.refresh.outputs.readme }}
         run: |
