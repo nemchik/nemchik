@@ -3,6 +3,7 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { z } from "astro/zod";
+import { fetchGitHub, reportedErrors } from "./github.ts";
 
 const readmeFile = new URL("../README.md", import.meta.url);
 const maxDays = 90;
@@ -123,9 +124,6 @@ const activitySchema = z.object({
   helpWanted: helpWantedSchema,
 });
 
-// GitHub can report errors beside partial data, with HTTP status 200.
-const errorsSchema = z.object({ errors: z.array(z.unknown()).min(1) });
-
 export interface ActivityData {
   /** GitHub's response with the contribution counts. */
   contributions: unknown;
@@ -217,10 +215,9 @@ export function updateActivitySummary({
   readme,
 }: ActivityData): SummaryResult {
   for (const response of [contributions, ...helpWanted]) {
-    const failed = errorsSchema.safeParse(response);
-    if (failed.success) {
-      const errors = JSON.stringify(failed.data.errors);
-      return { ok: false, reason: `GitHub reported errors: ${errors}` };
+    const reason = reportedErrors(response);
+    if (reason) {
+      return { ok: false, reason };
     }
   }
   const parsed = activitySchema.safeParse({ contributions, helpWanted });
@@ -278,23 +275,6 @@ export function updateActivitySummary({
     ok: true,
     readme: readme.slice(0, content.from) + summary + readme.slice(content.to),
   };
-}
-
-async function fetchGitHub(
-  query: string,
-  variables: Record<string, string | null>,
-): Promise<unknown> {
-  const { GITHUB_TOKEN } = process.env;
-  const response = await fetch("https://api.github.com/graphql", {
-    body: JSON.stringify({ query, variables }),
-    headers: { Authorization: `Bearer ${GITHUB_TOKEN}` },
-    method: "POST",
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) {
-    throw new Error(`GitHub answered with HTTP status ${response.status}.`);
-  }
-  return response.json();
 }
 
 /** Reads every page. It stops at a page without paging data, which then fails the check above. */

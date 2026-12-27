@@ -5,6 +5,7 @@ import { writeFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { z } from "astro/zod";
 import { type PinnedRepo, pinnedRepos } from "../src/data/pinned-repos.ts";
+import { fetchGitHub, reportedErrors } from "./github.ts";
 
 const snapshotFile = new URL("../src/data/pinned-repos.json", import.meta.url);
 
@@ -41,9 +42,6 @@ const responseSchema = z.object({
   }),
 });
 
-// GitHub can report errors beside partial data, with HTTP status 200.
-const errorsSchema = z.object({ errors: z.array(z.unknown()).min(1) });
-
 export type RefreshResult =
   | { changed: boolean; ok: true; snapshot: PinnedRepo[] }
   | { ok: false; reason: string };
@@ -56,10 +54,9 @@ export function refreshPins(
   response: unknown,
   current: PinnedRepo[],
 ): RefreshResult {
-  const failed = errorsSchema.safeParse(response);
-  if (failed.success) {
-    const errors = JSON.stringify(failed.data.errors);
-    return { ok: false, reason: `GitHub reported errors: ${errors}` };
+  const reason = reportedErrors(response);
+  if (reason) {
+    return { ok: false, reason };
   }
   const parsed = responseSchema.safeParse(response);
   if (!parsed.success) {
@@ -80,22 +77,8 @@ export function refreshPins(
   return { changed: !isDeepStrictEqual(snapshot, current), ok: true, snapshot };
 }
 
-async function fetchPins(): Promise<unknown> {
-  const { GITHUB_TOKEN } = process.env;
-  const response = await fetch("https://api.github.com/graphql", {
-    body: JSON.stringify({ query }),
-    headers: { Authorization: `Bearer ${GITHUB_TOKEN}` },
-    method: "POST",
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!response.ok) {
-    throw new Error(`GitHub answered with HTTP status ${response.status}.`);
-  }
-  return response.json();
-}
-
 if (import.meta.main) {
-  const result = refreshPins(await fetchPins(), pinnedRepos);
+  const result = refreshPins(await fetchGitHub(query), pinnedRepos);
   if (!result.ok) {
     throw new Error(`Kept the current snapshot. ${result.reason}`);
   }
