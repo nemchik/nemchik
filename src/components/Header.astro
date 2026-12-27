@@ -22,65 +22,65 @@ const links = [
 </div>
 
 <style>
-  .site-header {
-    display: grid;
-    grid-template-areas: "title theme" "nav nav";
-    grid-template-columns: 1fr auto;
-    align-content: space-between;
-    align-items: center;
-    height: 100%;
-  }
+.site-header {
+  display: grid;
+  grid-template-areas: "title theme" "nav nav";
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  align-items: center;
+  height: 100%;
+}
 
-  /* Keeps the link as wide as its text. */
-  .title {
-    display: flex;
-    grid-area: title;
+/* Keeps the link as wide as its text. */
+.title {
+  display: flex;
+  grid-area: title;
+}
+
+nav {
+  display: flex;
+  grid-area: nav;
+  justify-content: space-between;
+}
+
+nav a {
+  padding-block: 0.25rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--sl-color-white);
+}
+
+.theme {
+  grid-area: theme;
+}
+
+/* Room for the second row. Starlight offsets the page and its anchors by this height. */
+@media screen and (width < 50rem) {
+  :global(:root) {
+    --sl-nav-height: 6rem;
+  }
+}
+
+@media (width >= 50rem) {
+  .site-header {
+    grid-template-areas: "title nav theme";
+    grid-template-columns: 1fr auto auto;
+    column-gap: 1.5rem;
   }
 
   nav {
-    display: flex;
-    grid-area: nav;
-    justify-content: space-between;
+    gap: 1.5rem;
   }
+}
 
-  nav a {
-    padding-block: 0.25rem;
-    color: var(--sl-color-gray-2);
-    font-size: var(--sl-text-sm);
-    text-decoration: none;
-  }
-
-  nav a:hover {
-    color: var(--sl-color-white);
-  }
-
+@media print {
+  nav,
   .theme {
-    grid-area: theme;
+    display: none;
   }
-
-  /* Room for the second row. Starlight offsets the page and its anchors by this height. */
-  @media screen and (width < 50rem) {
-    :global(:root) {
-      --sl-nav-height: 6rem;
-    }
-  }
-
-  @media (width >= 50rem) {
-    .site-header {
-      grid-template-areas: "title nav theme";
-      grid-template-columns: 1fr auto auto;
-      column-gap: 1.5rem;
-    }
-
-    nav {
-      gap: 1.5rem;
-    }
-  }
-
-  @media print {
-    nav,
-    .theme {
-      display: none;
-    }
-  }
+}
 </style>
