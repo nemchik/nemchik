@@ -1,0 +1,79 @@
+name: Refresh Activity summary
+
+on:
+  schedule:
+    - cron: "23 7 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: activity-summary
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    outputs:
+      base: ${{ steps.readme.outputs.base }}
+      readme: ${{ steps.readme.outputs.readme }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+      - uses: ./.github/actions/setup
+        with:
+          cache: "false"
+      - name: Refresh the Activity summary
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run activity-summary
+      # The outputs stay empty when nothing changed, and the commit job is then skipped.
+      - name: Pass on a changed README
+        id: readme
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "::notice::The Activity summary is unchanged."
+            exit 0
+          fi
+          {
+            echo "base=$(git rev-parse HEAD)"
+            echo 'readme<<END_OF_README'
+            cat README.md
+            echo 'END_OF_README'
+          } >> "$GITHUB_OUTPUT"
+
+  # A separate job, so the token that can write to master never shares a runner with npm packages.
+  # A push made with this token starts no other workflow, so nothing is deployed.
+  commit:
+    needs: refresh
+    if: needs.refresh.outputs.readme != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The commit the README was read from, so a later edit on master is merged, not overwritten.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.refresh.outputs.base }}
+      - name: Commit the README to master
+        env:
+          README: ${{ needs.refresh.outputs.readme }}
+        run: |
+          printf '%s\n' "$README" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message 'docs: refresh the Activity summary' -- README.md
+          # master can move between the checkout and the push.
+          for attempt in 1 2 3; do
+            git push origin HEAD:master && exit 0
+            echo "::warning::The push failed, attempt $attempt of 3."
+            git pull --rebase origin master
+          done
+          exit 1
