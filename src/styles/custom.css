@@ -26,6 +26,11 @@
   max-height: 14rem;
 }
 
+/* Lets a long URL in a description wrap inside its card on phones. */
+.sl-link-card {
+  overflow-wrap: anywhere;
+}
+
 .sl-link-card .repo-language {
   display: block;
   margin-top: 0.5rem;
