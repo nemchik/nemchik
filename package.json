@@ -22,6 +22,7 @@
     "typecheck": "astro sync && tsc --noEmit --runExternalCode"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
     "@astrojs/starlight": "0.43.4",
     "astro": "7.5.3"
   },
