@@ -7,6 +7,10 @@ export default defineConfig({
     // Starlight adds its own sitemap unless one is set. This one leaves out the unlinked AbuseIPDB page.
     sitemap({ filter: (page) => new URL(page).pathname !== "/abuseipdb/" }),
     starlight({
+      components: {
+        Footer: "./src/components/Footer.astro",
+        Header: "./src/components/Header.astro",
+      },
       customCss: ["./src/styles/custom.css"],
       description: "I'm a techie who loves to code.",
       favicon: "/favicon.ico",

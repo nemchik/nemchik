@@ -1,0 +1,39 @@
+---
+import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+---
+
+<footer>
+  <div class="contacts"><SocialIcons /></div>
+  <p>&copy; {new Date().getFullYear()} Eric Nemchik</p>
+</footer>
+
+<style>
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  padding-top: 2rem;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em;
+  font-size: 1.125rem;
+}
+
+p {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+
+@media print {
+  .contacts {
+    display: none;
+  }
+}
+</style>
