@@ -12,7 +12,8 @@ export default defineConfig({
         Header: "./src/components/Header.astro",
       },
       customCss: ["./src/styles/custom.css"],
-      description: "I'm a techie who loves to code.",
+      description:
+        "Eric Nemchik is a solution architect, developer, and DevOps engineer who likes automating everything.",
       favicon: "/favicon.ico",
       head: [
         { attrs: { content: "Eric Nemchik", name: "author" }, tag: "meta" },
