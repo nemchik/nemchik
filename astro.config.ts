@@ -15,6 +15,20 @@ export default defineConfig({
         { attrs: { content: "website", property: "og:type" }, tag: "meta" },
         {
           attrs: {
+            content: "https://nemchik.com/og.png",
+            property: "og:image",
+          },
+          tag: "meta",
+        },
+        {
+          attrs: {
+            content: "Eric Nemchik, nemchik.com",
+            property: "og:image:alt",
+          },
+          tag: "meta",
+        },
+        {
+          attrs: {
             href: "/favicon-16x16.png",
             rel: "icon",
             sizes: "16x16",

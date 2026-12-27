@@ -2,7 +2,7 @@
 
 ## Hero illustration
 
-The illustration in the Homepage's Hero (`src/content/docs/index.mdx`) is a simplified and recolored copy of `src/3d/light/balloon-package-flying.svg` from [Flowbite Illustrations](https://github.com/themesberg/flowbite-illustrations/tree/8e5c17ff01b9f1a31bc3ad1c18d0d8a439eb4b81), used under this license:
+The illustration in the Homepage's Hero (`src/content/docs/index.mdx`), the Profile card (`.github/profile/`) and the social image (`public/og.png`) is a simplified and recolored copy of `src/3d/light/balloon-package-flying.svg` from [Flowbite Illustrations](https://github.com/themesberg/flowbite-illustrations/tree/8e5c17ff01b9f1a31bc3ad1c18d0d8a439eb4b81), used under this license:
 
 MIT License
 
