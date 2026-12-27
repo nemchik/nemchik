@@ -22,6 +22,7 @@
     "typecheck": "astro sync && tsc --noEmit --runExternalCode"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
     "@astrojs/starlight": "0.43.4",
     "astro": "7.5.3"
   },
@@ -32,7 +33,8 @@
     "@types/node": "24.19.5",
     "git-pull-run": "2.1.0",
     "lefthook": "2.3.3",
-    "typescript": "7.1.2"
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
   },
   "devEngines": {
     "runtime": {
