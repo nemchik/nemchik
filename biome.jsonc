@@ -11,7 +11,13 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!package-lock.json"]
+    "includes": [
+      "**",
+      "!!**/.agents",
+      "!!**/.claude",
+      "!skills-lock.json",
+      "!package-lock.json"
+    ]
   },
   "formatter": {
     "enabled": true,
