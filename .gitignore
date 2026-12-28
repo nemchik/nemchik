@@ -6,5 +6,6 @@ dist/
 screenshots/
 *lefthook-local*
 
-# AI tooling: Claude Code's worktrees.
+# AI tooling: Claude Code's worktrees, and the local links `npm run skills:install` makes.
 .claude/worktrees/
+.claude/skills/

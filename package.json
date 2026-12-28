@@ -21,6 +21,12 @@
     "preview": "astro preview",
     "refresh-pins": "node scripts/refresh-pins.ts && biome check --write src/data/pinned-repos.json",
     "screenshot": "node scripts/screenshot.ts",
+    "skills": "skills",
+    "skills:add": "skills add --skill \"*\" --yes",
+    "skills:check": "skills check",
+    "skills:install": "skills install",
+    "skills:list": "skills list",
+    "skills:update": "skills update --project --yes",
     "test": "node --test",
     "typecheck": "astro sync && node scripts/typecheck.ts"
   },
@@ -36,6 +42,7 @@
     "@types/node": "24.19.5",
     "git-pull-run": "2.1.0",
     "lefthook": "2.3.3",
+    "skills": "1.12.2",
     "typescript": "7.1.2",
     "wrangler": "4.177.0"
   },

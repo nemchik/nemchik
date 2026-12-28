@@ -1,0 +1,7 @@
+{
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": false,
+    "mattpocock-skills@mattpocock": false,
+    "mattpocock-skills@synced": false
+  }
+}
