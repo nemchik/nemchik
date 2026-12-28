@@ -25,14 +25,15 @@ const contributionsQuery = `query ($from: DateTime!, $to: DateTime!) {
 }`;
 
 // GitHub shows a user's permission on a repo only to people with push access to it. So the repos
-// "he owns or maintains" are the ones he owns, collaborates on, or has through an organization.
+// "he owns or maintains" are the ones he owns or is a direct collaborator on. Repos he only
+// reaches through an organization are left out, because most of them aren't his to speak for.
 const helpWantedQuery = `query ($after: String) {
   user(login: "nemchik") {
     repositories(
       first: 100
       after: $after
-      affiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
-      ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+      affiliations: [OWNER, COLLABORATOR]
+      ownerAffiliations: [OWNER, COLLABORATOR]
       isArchived: false
       orderBy: { field: NAME, direction: ASC }
       privacy: PUBLIC
