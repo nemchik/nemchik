@@ -6,22 +6,22 @@
     "url": "https://github.com/GhostWriters/DockSTARTer"
   },
   {
+    "description": "Biome lint rules for NetSuite SuiteScript",
+    "language": "TypeScript",
+    "name": "nemchik/biome-plugin-suitescript",
+    "url": "https://github.com/nemchik/biome-plugin-suitescript"
+  },
+  {
+    "description": null,
+    "language": "TypeScript",
+    "name": "nemchik/suitescript-verify",
+    "url": "https://github.com/nemchik/suitescript-verify"
+  },
+  {
     "description": "Nginx webserver and reverse proxy with php support and a built-in Certbot (Let's Encrypt) client. It also contains fail2ban for intrusion prevention.",
     "language": "Dockerfile",
     "name": "linuxserver/docker-swag",
     "url": "https://github.com/linuxserver/docker-swag"
-  },
-  {
-    "description": "These confs are pulled into our SWAG image: https://github.com/linuxserver/docker-swag",
-    "language": null,
-    "name": "linuxserver/reverse-proxy-confs",
-    "url": "https://github.com/linuxserver/reverse-proxy-confs"
-  },
-  {
-    "description": null,
-    "language": "Dockerfile",
-    "name": "linuxserver/docker-nextcloud",
-    "url": "https://github.com/linuxserver/docker-nextcloud"
   },
   {
     "description": "TypeScript typings for SuiteScript version 2.0",
@@ -30,9 +30,9 @@
     "url": "https://github.com/headintheclouddev/typings-suitescript-2.1"
   },
   {
-    "description": "Biome lint rules for NetSuite SuiteScript",
+    "description": "Automatically run npm install on git pull if the package.json was changed",
     "language": "TypeScript",
-    "name": "nemchik/biome-plugin-suitescript",
-    "url": "https://github.com/nemchik/biome-plugin-suitescript"
+    "name": "zirkelc/git-pull-run",
+    "url": "https://github.com/zirkelc/git-pull-run"
   }
 ]
