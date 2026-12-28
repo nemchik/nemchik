@@ -6,15 +6,19 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
       - uses: ./.github/actions/setup
         with:
           cache: "false"
@@ -26,8 +30,57 @@ jobs:
           AI_AGENT: claude
       - name: Fail on files outside the skills
         run: |
-          stray=$(git status --porcelain | grep -vE " (\.agents/skills/|skills-lock\.json)" || true)
+          stray=$(git status --porcelain | grep -vE "^.. (\.agents/skills/|skills-lock\.json$)" || true)
           if [ -n "$stray" ]; then echo "$stray"; exit 1; fi
+      # The output stays empty when nothing changed, and the pull request job is then skipped.
+      - name: Make a patch of the changes
+        id: patch
+        run: |
+          git add --all
+          if git diff --cached --quiet; then
+            echo "::notice::The skills are up to date."
+            exit 0
+          fi
+          git diff --cached --binary > "$RUNNER_TEMP/skills.patch"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # An artifact, because a patch can be too big for a job output.
+      - name: Pass on the patch
+        if: steps.patch.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skills-patch
+          path: ${{ runner.temp }}/skills.patch
+
+  # A separate job, so the token that can write to the repo never shares a runner with npm packages.
+  pull-request:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+      - name: Download the patch
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: skills-patch
+          # Its own folder, so a tampered artifact can't overwrite the runner's files.
+          path: ${{ runner.temp }}/skills-patch
+      # npm packages could have tampered with the patch. `git apply` refuses paths outside the repo,
+      # inside `.git` or through a symlink. The check allows only regular files in the skills.
+      - name: Apply the patch, only to the skills
+        run: |
+          git apply --index "$RUNNER_TEMP/skills-patch/skills.patch"
+          changes=$(git diff --cached --raw --no-renames)
+          allowed='^:[0-7]+ (000000|100644|100755) [0-9a-f]+ [0-9a-f]+ [A-Z][[:space:]](\.agents/skills/|skills-lock\.json$)'
+          if grep -vE "$allowed" <<< "$changes"; then
+            echo "::error::The patch changes more than regular files in the skills."
+            exit 1
+          fi
       - name: Open the update pull request
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
