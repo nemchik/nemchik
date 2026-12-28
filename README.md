@@ -15,7 +15,7 @@ Hi, I'm **Eric Nemchik**. I'm a solution architect, developer, and DevOps engine
 - [nemchik/dotfiles](https://github.com/nemchik/dotfiles)
 - [headintheclouddev/typings-suitescript-2.1](https://github.com/headintheclouddev/typings-suitescript-2.1): TypeScript typings for SuiteScript version 2.0
 - [nemchik/suitescript-verify](https://github.com/nemchik/suitescript-verify): Run probes in a NetSuite sandbox to verify what SuiteScript modules do, with guardrails for agents.
-- [nemchik/nemchik](https://github.com/nemchik/nemchik): I am a Technical Solution Architect and Full Stack Developer with a passion for automation.
+- [nemchik/nemchik](https://github.com/nemchik/nemchik): My website, nemchik.com, and my GitHub profile README.
 
 Updated December 2026
 
