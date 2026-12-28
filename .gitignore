@@ -6,6 +6,7 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+screenshots/
 *lefthook-local*
 
 # AI tooling: Claude Code's worktrees.

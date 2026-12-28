@@ -20,6 +20,7 @@
     "lint": "biome lint",
     "preview": "astro preview",
     "refresh-pins": "node scripts/refresh-pins.ts && biome check --write src/data/pinned-repos.json",
+    "screenshot": "node scripts/screenshot.ts",
     "test": "node --test",
     "typecheck": "astro sync && node scripts/typecheck.ts"
   },
