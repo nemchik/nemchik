@@ -1,9 +1,0 @@
-extends: default
-rules:
-  comments:
-    min-spaces-from-content: 1
-  document-start:
-    present: false
-  line-length: disable
-  truthy:
-    check-keys: false
