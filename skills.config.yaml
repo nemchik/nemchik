@@ -1,0 +1,10 @@
+# skills CLI settings. `default` picks the targets when no `--agent` is given, and `include` stops the CLI
+# from targeting any other agent it detects. `universal` is the committed `.agents/skills/` store;
+# `claude-code` links each skill into the gitignored `.claude/skills/`.
+agents:
+  include:
+    - universal
+    - claude-code
+  default:
+    - universal
+    - claude-code
