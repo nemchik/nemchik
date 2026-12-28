@@ -12,7 +12,7 @@
     "url": "https://github.com/nemchik/biome-plugin-suitescript"
   },
   {
-    "description": null,
+    "description": "Run probes in a NetSuite sandbox to verify what SuiteScript modules do, with guardrails for agents.",
     "language": "TypeScript",
     "name": "nemchik/suitescript-verify",
     "url": "https://github.com/nemchik/suitescript-verify"
