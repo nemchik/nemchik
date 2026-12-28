@@ -55,17 +55,25 @@ jobs:
     if: needs.refresh.outputs.readme != ''
     runs-on: ubuntu-latest
     steps:
-      # The commit the Profile README was read from, so a later edit on master is merged, not overwritten.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.refresh.outputs.base }}
+          fetch-depth: 0
+          ref: master
           # A deploy key, because the ruleset on master can't let the Actions token past its checks.
           ssh-key: ${{ secrets.MASTER_DEPLOY_KEY }}
       - name: Commit the Profile README to master
         env:
+          BASE: ${{ needs.refresh.outputs.base }}
           README: ${{ needs.refresh.outputs.readme }}
         run: |
+          # npm packages could have tampered with BASE, and this key bypasses the checks on master.
+          if ! [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$BASE" origin/master; then
+            echo "::error::The Profile README wasn't read from a commit on master."
+            exit 1
+          fi
+          # Commit on top of what was read, so a later edit on master is merged, not overwritten.
+          git checkout --detach "$BASE"
           printf '%s\n' "$README" > README.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
