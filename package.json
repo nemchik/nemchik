@@ -21,7 +21,7 @@
     "preview": "astro preview",
     "refresh-pins": "node scripts/refresh-pins.ts && biome check --write src/data/pinned-repos.json",
     "test": "node --test",
-    "typecheck": "astro sync && tsc --noEmit --runExternalCode"
+    "typecheck": "astro sync && node scripts/typecheck.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
