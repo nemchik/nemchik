@@ -1,5 +1,7 @@
 # Agents
 
+To see pages without a server, run `npm run build`, then `npm run screenshot`.
+
 ## Agent skills
 
 ### Issue tracker
