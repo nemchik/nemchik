@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "compatibility_date": "2026-12-17",
+  "name": "nemchik-com",
+  "preview_urls": true,
+  // `wrangler preview` needs this key, even with nothing to override.
+  "previews": {},
+  "workers_dev": true
+}

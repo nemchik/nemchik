@@ -11,3 +11,8 @@ MD033: false
 
 # MD034/no-bare-urls : Bare URL used : https://github.com/DavidAnson/markdownlint/blob/main/doc/md034.md
 MD034: false
+
+# MD041/first-line-h1 : First line in a file should be a top-level heading : https://github.com/DavidAnson/markdownlint/blob/main/doc/md041.md
+# The PR template starts at h2, because GitHub shows the PR title above it.
+# The Profile README starts with the Profile card.
+MD041: false

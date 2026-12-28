@@ -1,0 +1,58 @@
+name: Code quality
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Biome
+        uses: biomejs/setup-biome@77af1e9ce0cc32955e83b0c3e30c28ae3b81cab7 # v2.8.0
+      - name: Run Biome
+        run: biome ci --error-on-warnings --reporter=default --reporter=github .
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: Typecheck
+        shell: bash
+        # The Astro content mapper has a fixed 5 seconds to start, and sometimes misses it.
+        # tsc then stops with TS18099 and checks nothing, so only that error is worth another try.
+        run: |
+          log="$RUNNER_TEMP/typecheck.log"
+          for attempt in 1 2 3; do
+            status=0
+            npm run typecheck 2>&1 | tee "$log" || status=$?
+            [ "$status" -eq 0 ] && exit 0
+            codes=$(grep -oE 'error TS[0-9]+' "$log" | sort -u || true)
+            [ "$codes" = "error TS18099" ] || exit "$status"
+            echo "::warning::The content mapper didn't start in time (TS18099), attempt $attempt of 3."
+          done
+          exit "$status"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: Test
+        run: npm test
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+      - name: Build
+        run: npm run build

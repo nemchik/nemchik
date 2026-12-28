@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300" fill="none" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif">
+  <title>Eric Nemchik, nemchik.com</title>
+  <defs>
+    <linearGradient id="band" x2="0" y2="1">
+      <stop stop-color="#0f2557"/>
+      <stop offset="1" stop-color="#17181c"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="799" height="299" rx="12" fill="url(#band)" stroke="#353841"/>
+  <text x="44" y="90" fill="#ffffff" font-size="56" font-weight="600">Eric Nemchik</text>
+  <text fill="#c1c3c8" font-size="34">
+    <tspan x="44" y="139">It's amazing how productive</tspan>
+    <tspan x="44" y="181">a hobby can be.</tspan>
+  </text>
+  <rect x="44" y="209" width="184" height="44" rx="22" fill="#bfd3ff"/>
+  <text x="136" y="238" fill="#17181c" font-size="21" font-weight="600" text-anchor="middle">nemchik.com</text>
+  <g transform="translate(580 30) scale(0.49) translate(-10 -10)">
+    <!-- The window -->
+    <rect x="70" y="10" width="260" height="236" rx="14" fill="#3b76f6" fill-opacity="0.22"/>
+    <rect x="196" y="10" width="8" height="236" rx="0" fill="#3b76f6" fill-opacity="0.35"/>
+    <rect x="70" y="124" width="260" height="8" rx="0" fill="#3b76f6" fill-opacity="0.35"/>
+    <path d="M260 42A46 46 0 1 0 304 110A40 40 0 0 1 260 42Z" fill="#3b76f6"/>
+    <circle cx="108" cy="48" r="4" fill="#3b76f6" fill-opacity="0.8"/>
+    <circle cx="150" cy="92" r="4" fill="#3b76f6" fill-opacity="0.8"/>
+    <circle cx="106" cy="178" r="4" fill="#3b76f6" fill-opacity="0.8"/>
+    <circle cx="160" cy="212" r="4" fill="#3b76f6" fill-opacity="0.8"/>
+    <circle cx="300" cy="34" r="4" fill="#3b76f6" fill-opacity="0.8"/>
+    <circle cx="300" cy="206" r="4" fill="#3b76f6" fill-opacity="0.8"/>
+    <!-- The laptop -->
+    <rect x="112" y="262" width="176" height="122" rx="10" fill="#3b76f6" fill-opacity="0.6"/>
+    <rect x="124" y="274" width="152" height="98" rx="4" fill="#0b1533"/>
+    <rect x="138" y="290" width="60" height="8" rx="4" fill="#3b76f6"/>
+    <rect x="152" y="308" width="88" height="8" rx="4" fill="#3b76f6" fill-opacity="0.7"/>
+    <rect x="152" y="326" width="64" height="8" rx="4" fill="#3b76f6" fill-opacity="0.7"/>
+    <rect x="138" y="344" width="40" height="8" rx="4" fill="#3b76f6"/>
+    <rect x="88" y="384" width="224" height="14" rx="7" fill="#3b76f6"/>
+    <!-- The desk -->
+    <rect x="10" y="398" width="380" height="14" rx="7" fill="#3b76f6" fill-opacity="0.5"/>
+    <rect x="40" y="412" width="14" height="88" rx="0" fill="#3b76f6" fill-opacity="0.3"/>
+    <rect x="346" y="412" width="14" height="88" rx="0" fill="#3b76f6" fill-opacity="0.3"/>
+    <!-- The coffee -->
+    <path d="M330 352H364V386A12 12 0 0 1 352 398H342A12 12 0 0 1 330 386V352Z" fill="#3b76f6"/>
+    <path d="M364 361H371A9 9 0 0 1 371 381H364" stroke="#3b76f6" stroke-width="5"/>
+    <path d="M341 342Q335 333 341 325T341 308M354 342Q348 333 354 325T354 308" stroke="#3b76f6" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

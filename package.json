@@ -1,0 +1,58 @@
+{
+  "name": "nemchik.com",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Eric Nemchik's Site at nemchik.com and Profile README.",
+  "homepage": "https://nemchik.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nemchik/nemchik.git"
+  },
+  "author": "Eric Nemchik",
+  "type": "module",
+  "scripts": {
+    "activity-summary": "node scripts/activity-summary.ts && biome check --write README.md",
+    "build": "astro build",
+    "check": "biome check",
+    "dev": "astro dev",
+    "preformat": "npm run typecheck",
+    "format": "biome check --write",
+    "lint": "biome lint",
+    "preview": "astro preview",
+    "refresh-pins": "node scripts/refresh-pins.ts && biome check --write src/data/pinned-repos.json",
+    "test": "node --test",
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@biomejs/biome": "2.6.12",
+    "@total-typescript/ts-reset": "0.6.1",
+    "@types/node": "24.19.5",
+    "git-pull-run": "2.1.0",
+    "lefthook": "2.3.3",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "12.2.3",
+      "onFail": "warn"
+    }
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "lefthook": true,
+    "workerd": true
+  }
+}

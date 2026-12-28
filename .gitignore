@@ -1,5 +1,12 @@
 .cache
 site/
 
+# Node and Astro
+node_modules/
+dist/
+.astro/
+.wrangler/
+*lefthook-local*
+
 # AI tooling: Claude Code's worktrees.
 .claude/worktrees/

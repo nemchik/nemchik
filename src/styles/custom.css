@@ -1,0 +1,59 @@
+:root {
+  --sl-color-accent-low: #0f2557;
+  --sl-color-accent: #3b76f6;
+  --sl-color-accent-high: #bfd3ff;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #d6e2fb;
+  --sl-color-accent: #2563eb;
+  --sl-color-accent-high: #1e3a8a;
+}
+
+/*
+ * The Hero's gradient band. A border image can be painted outside its box without causing
+ * horizontal scrolling, so the band reaches both edges of the window.
+ */
+.hero {
+  border-image:
+    linear-gradient(var(--sl-color-accent-low), var(--sl-color-bg)) fill 0 / 0 /
+    1.5rem 100vw 0;
+}
+
+.hero-html svg {
+  width: 100%;
+  height: auto;
+  max-height: 14rem;
+}
+
+/* Lets a long URL in a description wrap inside its card on phones. */
+.sl-link-card {
+  overflow-wrap: anywhere;
+}
+
+.sl-link-card .repo-language {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--sl-color-text-accent);
+  font-size: var(--sl-text-sm);
+}
+
+@media (min-width: 50rem) {
+  .hero-html svg {
+    max-height: 24rem;
+  }
+
+  .uses .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* The AbuseIPDB badge has black text on a transparent background. */
+img[src^="https://www.abuseipdb.com/"] {
+  width: 25rem;
+}
+
+[data-theme="dark"] img[src^="https://www.abuseipdb.com/"] {
+  padding: 0.5rem;
+  background: var(--sl-color-white);
+}

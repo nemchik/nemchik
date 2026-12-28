@@ -1,0 +1,120 @@
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - README.md
+      - .github/profile/**
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths-ignore:
+      - README.md
+      - .github/profile/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Closing a pull request cancels its running deploy, then deletes the preview.
+# Production deploys are never cancelled.
+concurrency:
+  group: deploy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    outputs:
+      preview-url: ${{ steps.preview.outputs.url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: "false"
+      - name: Build
+        run: npm run build
+      - name: Deploy production
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx wrangler deploy
+      - name: Deploy PR preview
+        id: preview
+        # GitHub gives no secrets to forks or to Dependabot, so their pull requests only build.
+        if: >-
+          github.event.pull_request.head.repo.full_name == github.repository
+          && github.actor != 'dependabot[bot]'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if ! url=$(npx wrangler preview --name "pr-$PR" --json | tee /dev/stderr | jq -er '.preview.urls[0]'); then
+            echo "::error::Wrangler failed or returned no preview URL. Its output is above."
+            exit 1
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+  # A separate job, so the token that can write to pull requests never shares a runner with npm packages.
+  comment:
+    needs: deploy
+    if: needs.deploy.outputs.preview-url != ''
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Post the PR preview link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+          PREVIEW_URL: ${{ needs.deploy.outputs.preview-url }}
+        # The marker finds the comment again. The stale workflow comments as the same bot user,
+        # so "the bot's last comment" could be the wrong one.
+        run: |
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          body=$(printf '%s\n' '<!-- pr-preview -->' "PR preview: $PREVIEW_URL" '' "Built from $HEAD_SHA.")
+          id=$(gh api --paginate "$issues/$PR/comments" --jq '.[]
+            | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- pr-preview -->")))
+            | .id' | sed -n 1p)
+          if [ -n "$id" ]; then
+            gh api --silent --method PATCH "$issues/comments/$id" --raw-field body="$body"
+          else
+            gh api --silent --method POST "$issues/$PR/comments" --raw-field body="$body"
+          fi
+
+  cleanup:
+    if: >-
+      github.event.action == 'closed'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+        with:
+          cache: "false"
+      - name: Delete PR preview
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+        # Code 10025 means there is no such preview, so there is nothing to delete.
+        run: |
+          status=0
+          output=$(npx wrangler preview delete --name "pr-$PR" --skip-confirmation 2>&1) || status=$?
+          echo "$output"
+          if [ "$status" -ne 0 ] && grep -qF '[code: 10025]' <<< "$output"; then
+            echo "::notice::pr-$PR has no preview to delete."
+            exit 0
+          fi
+          exit "$status"

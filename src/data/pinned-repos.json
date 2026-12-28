@@ -1,0 +1,38 @@
+[
+  {
+    "description": "DockSTARTer helps you get started with running apps in Docker.",
+    "language": "Shell",
+    "name": "GhostWriters/DockSTARTer",
+    "url": "https://github.com/GhostWriters/DockSTARTer"
+  },
+  {
+    "description": "Biome lint rules for NetSuite SuiteScript",
+    "language": "TypeScript",
+    "name": "nemchik/biome-plugin-suitescript",
+    "url": "https://github.com/nemchik/biome-plugin-suitescript"
+  },
+  {
+    "description": "Run probes in a NetSuite sandbox to verify what SuiteScript modules do, with guardrails for agents.",
+    "language": "TypeScript",
+    "name": "nemchik/suitescript-verify",
+    "url": "https://github.com/nemchik/suitescript-verify"
+  },
+  {
+    "description": "Nginx webserver and reverse proxy with php support and a built-in Certbot (Let's Encrypt) client. It also contains fail2ban for intrusion prevention.",
+    "language": "Dockerfile",
+    "name": "linuxserver/docker-swag",
+    "url": "https://github.com/linuxserver/docker-swag"
+  },
+  {
+    "description": "TypeScript typings for SuiteScript version 2.0",
+    "language": "JavaScript",
+    "name": "headintheclouddev/typings-suitescript-2.1",
+    "url": "https://github.com/headintheclouddev/typings-suitescript-2.1"
+  },
+  {
+    "description": "Automatically run npm install on git pull if the package.json was changed",
+    "language": "TypeScript",
+    "name": "zirkelc/git-pull-run",
+    "url": "https://github.com/zirkelc/git-pull-run"
+  }
+]

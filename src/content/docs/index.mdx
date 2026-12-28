@@ -1,0 +1,86 @@
+---
+title: Eric Nemchik
+head:
+  - tag: title
+    content: Eric Nemchik
+template: splash
+hero:
+  # Also in README.md, both cards in .github/profile and public/og.png. Change them together.
+  tagline: It's amazing how productive a hobby can be.
+  actions:
+    - text: Projects
+      link: "#projects"
+      icon: down-arrow
+    - text: Get in touch
+      link: "#contact"
+      variant: secondary
+  image:
+    # Also in both cards in .github/profile and public/og.png. Change them together.
+    # Inline, so that it can use the theme's accent color.
+    html: |
+      <svg aria-hidden="true" viewBox="10 10 380 490" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- The window -->
+        <rect x="70" y="10" width="260" height="236" rx="14" fill="var(--sl-color-accent)" fill-opacity="0.22"/>
+        <rect x="196" y="10" width="8" height="236" rx="0" fill="var(--sl-color-accent)" fill-opacity="0.35"/>
+        <rect x="70" y="124" width="260" height="8" rx="0" fill="var(--sl-color-accent)" fill-opacity="0.35"/>
+        <path d="M260 42A46 46 0 1 0 304 110A40 40 0 0 1 260 42Z" fill="var(--sl-color-accent)"/>
+        <circle cx="108" cy="48" r="4" fill="var(--sl-color-accent)" fill-opacity="0.8"/>
+        <circle cx="150" cy="92" r="4" fill="var(--sl-color-accent)" fill-opacity="0.8"/>
+        <circle cx="106" cy="178" r="4" fill="var(--sl-color-accent)" fill-opacity="0.8"/>
+        <circle cx="160" cy="212" r="4" fill="var(--sl-color-accent)" fill-opacity="0.8"/>
+        <circle cx="300" cy="34" r="4" fill="var(--sl-color-accent)" fill-opacity="0.8"/>
+        <circle cx="300" cy="206" r="4" fill="var(--sl-color-accent)" fill-opacity="0.8"/>
+        <!-- The laptop -->
+        <rect x="112" y="262" width="176" height="122" rx="10" fill="var(--sl-color-accent)" fill-opacity="0.6"/>
+        <rect x="124" y="274" width="152" height="98" rx="4" fill="#0b1533"/>
+        <rect x="138" y="290" width="60" height="8" rx="4" fill="var(--sl-color-accent)"/>
+        <rect x="152" y="308" width="88" height="8" rx="4" fill="var(--sl-color-accent)" fill-opacity="0.7"/>
+        <rect x="152" y="326" width="64" height="8" rx="4" fill="var(--sl-color-accent)" fill-opacity="0.7"/>
+        <rect x="138" y="344" width="40" height="8" rx="4" fill="var(--sl-color-accent)"/>
+        <rect x="88" y="384" width="224" height="14" rx="7" fill="var(--sl-color-accent)"/>
+        <!-- The desk -->
+        <rect x="10" y="398" width="380" height="14" rx="7" fill="var(--sl-color-accent)" fill-opacity="0.5"/>
+        <rect x="40" y="412" width="14" height="88" rx="0" fill="var(--sl-color-accent)" fill-opacity="0.3"/>
+        <rect x="346" y="412" width="14" height="88" rx="0" fill="var(--sl-color-accent)" fill-opacity="0.3"/>
+        <!-- The coffee -->
+        <path d="M330 352H364V386A12 12 0 0 1 352 398H342A12 12 0 0 1 330 386V352Z" fill="var(--sl-color-accent)"/>
+        <path d="M364 361H371A9 9 0 0 1 371 381H364" stroke="var(--sl-color-accent)" stroke-width="5"/>
+        <path d="M341 342Q335 333 341 325T341 308M354 342Q348 333 354 325T354 308" stroke="var(--sl-color-accent)" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+---
+
+import { Card, CardGrid, LinkButton, LinkCard } from "@astrojs/starlight/components";
+import { pinnedRepos, repoCardDescription } from "../../data/pinned-repos.ts";
+
+## About
+
+I like building things that make life easier, for me and hopefully for other people too.
+
+On paper I'm a solution architect, developer, and DevOps engineer. In practice, I automate everything I can get away with.
+
+I've lived in Pennsylvania, Nevada, Kentucky, and now New York.
+
+<LinkButton href="https://github.com/nemchik" icon="github" iconPlacement="start" variant="minimal">GitHub</LinkButton>
+<LinkButton href="https://linkedin.com/in/nemchik" icon="linkedin" iconPlacement="start" variant="minimal">LinkedIn</LinkButton>
+
+## Projects
+
+<CardGrid>
+  {pinnedRepos.map((repo) => <LinkCard title={repo.name} description={repoCardDescription(repo)} href={repo.url} />)}
+</CardGrid>
+
+## What I use
+
+<div class="uses">
+  <CardGrid>
+    <Card title="Languages">TypeScript, JavaScript, Bash, PowerShell, PHP, SQL</Card>
+    <Card title="Platforms">Docker, Linux, NGINX, Unraid, Cloudflare, NetSuite</Card>
+    <Card title="Automation">GitHub Actions, Renovate, Jenkins, Biome</Card>
+  </CardGrid>
+</div>
+
+## Contact
+
+Have a question, or something to automate? Send me an email.
+
+<LinkButton href="mailto:eric@nemchik.com" icon="email">Email me</LinkButton>
