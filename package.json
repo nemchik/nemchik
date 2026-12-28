@@ -32,7 +32,7 @@
     "@astrojs/ts-content-mapper": "0.2.1",
     "@biomejs/biome": "2.6.12",
     "@total-typescript/ts-reset": "0.6.1",
-    "@types/node": "24.19.5",
+    "@types/node": "26.6.12",
     "git-pull-run": "2.1.0",
     "lefthook": "2.3.3",
     "typescript": "7.1.2",
@@ -41,7 +41,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "24.24.0",
+      "version": "26.15.1",
       "onFail": "error"
     },
     "packageManager": {
