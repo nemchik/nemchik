@@ -1,6 +1,6 @@
 # Agent skills
 
-The agent skills this repo relies on are committed in `.agents/skills/`, so every contributor and every agent uses the same version. They are all of [`mattpocock/skills`](https://github.com/mattpocock/skills): the workflow skills that `AGENTS.md` and `docs/agents/*` assume.
+The agent skills this repo relies on are committed in `.agents/skills/`, so every contributor and every agent uses the same version. They come from [`mattpocock/skills`](https://github.com/mattpocock/skills), installed in full: the workflow skills that `AGENTS.md` and `docs/agents/*` assume.
 
 ## Tooling
 
@@ -16,8 +16,8 @@ Don't edit files in `.agents/skills/` by hand: the next update overwrites them, 
 | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | `npm run skills:install`             | Restores the skills from `skills-lock.json` and links them for Claude Code. Run it after cloning. |
 | `npm run skills:list`                | Lists the installed skills and their sources.                                                     |
-| `npm run skills:check`               | Exits 1 when a skill has an update.                                                               |
-| `npm run skills:update`              | Updates every skill and rewrites the lock. The links keep working.                                |
+| `npm run skills:check`               | Exits 1 when a skill has an update or was changed locally.                                        |
+| `npm run skills:update`              | Updates every installed skill and rewrites the lock. Skills new in the source need `skills:add`.  |
 | `npm run skills:add -- <owner/repo>` | Installs every skill from a new source and links it.                                              |
 | `npm run skills -- <args>`           | Runs any other `skills` command, such as `remove`.                                                |
 
@@ -29,4 +29,4 @@ The `mattpocock-skills` Claude plugin carries the same skills. `.claude/settings
 
 `.github/workflows/sync-skills.yml` runs `npm run skills:update` every Monday and opens a pull request when anything changed. It fails when the update touched a file outside `.agents/skills/` and `skills-lock.json`, which would mean the CLI wrote to another agent's folder.
 
-GitHub holds the checks on that pull request because a workflow opened it. A maintainer reads the diff, then approves the workflow runs on the pull request page, and merges once the checks pass.
+GitHub holds the checks on that pull request because a workflow opened it. The owner (`.github/CODEOWNERS`) reads the diff, then approves the workflow runs on the pull request page, and merges once the checks pass.
