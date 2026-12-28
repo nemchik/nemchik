@@ -49,20 +49,20 @@ jobs:
             echo 'END_OF_SNAPSHOT'
           } >> "$GITHUB_OUTPUT"
 
-  # A separate job, so the token that can write to master never shares a runner with npm packages.
+  # A separate job, so the key that can write to master never shares a runner with npm packages.
+  # The push starts the production deploy.
   commit:
     needs: refresh
     if: needs.refresh.outputs.snapshot != ''
     runs-on: ubuntu-latest
-    permissions:
-      actions: write
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: master
-      # Safe to re-run: when master already has this snapshot, only the deploy is left to do.
+          # A deploy key, because the ruleset on master can't let the Actions token past its checks.
+          ssh-key: ${{ secrets.MASTER_DEPLOY_KEY }}
+      # Safe to re-run: when master already has this snapshot, nothing is left to do.
       - name: Commit the snapshot to master
         env:
           SNAPSHOT: ${{ needs.refresh.outputs.snapshot }}
@@ -82,8 +82,3 @@ jobs:
             git pull --rebase origin master
           done
           exit 1
-      # A push made with this token starts no other workflow, so the deploy is started here.
-      - name: Deploy the Site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run deploy.yml --ref master

@@ -48,20 +48,20 @@ jobs:
             echo 'END_OF_README'
           } >> "$GITHUB_OUTPUT"
 
-  # A separate job, so the token that can write to master never shares a runner with npm packages.
-  # A push made with this token starts no other workflow, so nothing is deployed.
+  # A separate job, so the key that can write to master never shares a runner with npm packages.
+  # The push starts the other workflows, but Deploy ignores the Profile README.
   commit:
     needs: refresh
     if: needs.refresh.outputs.readme != ''
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       # The commit the Profile README was read from, so a later edit on master is merged, not overwritten.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.refresh.outputs.base }}
+          # A deploy key, because the ruleset on master can't let the Actions token past its checks.
+          ssh-key: ${{ secrets.MASTER_DEPLOY_KEY }}
       - name: Commit the Profile README to master
         env:
           README: ${{ needs.refresh.outputs.readme }}
