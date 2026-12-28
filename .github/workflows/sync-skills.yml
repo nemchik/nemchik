@@ -75,9 +75,12 @@ jobs:
       - name: Apply the patch, only to the skills
         run: |
           git apply --index "$RUNNER_TEMP/skills-patch/skills.patch"
-          changes=$(git diff --cached --raw --no-renames)
+          git diff --cached --raw --no-renames > "$RUNNER_TEMP/changes"
           allowed='^:[0-7]+ (000000|100644|100755) [0-9a-f]+ [0-9a-f]+ [A-Z][[:space:]](\.agents/skills/|skills-lock\.json$)'
-          if grep -vE "$allowed" <<< "$changes"; then
+          # grep exits 1 when every line is allowed. Anything else, errors included, must fail.
+          status=0
+          grep -vE "$allowed" "$RUNNER_TEMP/changes" || status=$?
+          if [ "$status" -ne 1 ]; then
             echo "::error::The patch changes more than regular files in the skills."
             exit 1
           fi
