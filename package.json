@@ -42,7 +42,7 @@
     "@types/node": "26.6.12",
     "git-pull-run": "2.1.0",
     "lefthook": "2.3.3",
-    "skills": "1.13.0",
+    "skills": "1.13.1",
     "typescript": "7.1.2",
     "wrangler": "4.177.0"
   },
